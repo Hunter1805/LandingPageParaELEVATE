@@ -200,7 +200,6 @@ export default function App() {
               <Pill>CASES DE SUCESSO</Pill>
               <h2 className="mt-3 text-2xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-3xl">Projetos que geram<br />resultados reais.</h2>
             </div>
-            <button className="inline-flex items-center gap-3 rounded-xl border border-blue-300 px-5 py-3.5 text-[0.8rem] sm:text-[0.9rem] font-extrabold text-blue-600 transition hover:bg-blue-50">Ver todos os cases <ArrowRight size={16} /></button>
           </div>
           <div className="mt-8 flex items-center relative group">
             <button onClick={() => scrollCases('left')} className="absolute left-2 sm:left-0 z-10 flex sm:grid h-10 w-10 sm:h-12 sm:w-12 sm:-translate-x-1/2 items-center justify-center rounded-full bg-white/90 sm:bg-white text-blue-600 shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-blue-50 hover:scale-105 opacity-100 sm:opacity-0 group-hover:opacity-100 backdrop-blur-sm"><ChevronLeft size={24} /></button>
