@@ -203,10 +203,10 @@ export default function App() {
             <button className="inline-flex items-center gap-3 rounded-xl border border-blue-300 px-5 py-3.5 text-[0.8rem] sm:text-[0.9rem] font-extrabold text-blue-600 transition hover:bg-blue-50">Ver todos os cases <ArrowRight size={16} /></button>
           </div>
           <div className="mt-8 flex items-center relative group">
-            <button onClick={() => scrollCases('left')} className="absolute left-0 z-10 hidden h-12 w-12 -translate-x-1/2 place-items-center rounded-full bg-white text-blue-600 shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-blue-50 hover:scale-105 sm:grid opacity-0 group-hover:opacity-100"><ChevronLeft size={24} /></button>
+            <button onClick={() => scrollCases('left')} className="absolute left-2 sm:left-0 z-10 flex sm:grid h-10 w-10 sm:h-12 sm:w-12 sm:-translate-x-1/2 items-center justify-center rounded-full bg-white/90 sm:bg-white text-blue-600 shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-blue-50 hover:scale-105 opacity-100 sm:opacity-0 group-hover:opacity-100 backdrop-blur-sm"><ChevronLeft size={24} /></button>
             <div ref={scrollRef} className="flex w-full gap-6 overflow-x-auto snap-x snap-mandatory pb-8 pt-4 hide-scrollbar scroll-smooth px-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
               {projects.map((p) => (
-                <article key={p.name} className="group/card w-[85vw] sm:w-[320px] lg:w-[420px] shrink-0 snap-start overflow-hidden rounded-[1.25rem] bg-white shadow-[0_10px_35px_rgba(28,74,130,.06)] transition-all hover:shadow-[0_15px_45px_rgba(28,74,130,.12)] hover:-translate-y-1 border border-slate-100 flex flex-col cursor-pointer">
+                <article key={p.name} className="group/card w-[80vw] sm:w-[320px] lg:w-[420px] shrink-0 snap-start overflow-hidden rounded-[1.25rem] bg-white shadow-[0_10px_35px_rgba(28,74,130,.06)] transition-all hover:shadow-[0_15px_45px_rgba(28,74,130,.12)] hover:-translate-y-1 border border-slate-100 flex flex-col cursor-pointer">
                   <div className={`relative flex h-[320px] items-center justify-center bg-gradient-to-br overflow-hidden ${p.tone}`}>
                     <span className="relative z-10 grid h-16 w-16 place-items-center rounded-2xl border border-white/20 bg-black/25 text-2xl font-extrabold text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover/card:scale-110">{p.mark}</span>
                     {p.image && (
@@ -221,7 +221,7 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <button onClick={() => scrollCases('right')} className="absolute right-0 z-10 hidden h-12 w-12 translate-x-1/2 place-items-center rounded-full bg-white text-blue-600 shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-blue-50 hover:scale-105 sm:grid opacity-0 group-hover:opacity-100"><ChevronRight size={24} /></button>
+            <button onClick={() => scrollCases('right')} className="absolute right-2 sm:right-0 z-10 flex sm:grid h-10 w-10 sm:h-12 sm:w-12 sm:translate-x-1/2 items-center justify-center rounded-full bg-white/90 sm:bg-white text-blue-600 shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-blue-50 hover:scale-105 opacity-100 sm:opacity-0 group-hover:opacity-100 backdrop-blur-sm"><ChevronRight size={24} /></button>
           </div>
         </section>
 
