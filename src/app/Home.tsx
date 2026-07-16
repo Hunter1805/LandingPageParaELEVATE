@@ -108,7 +108,7 @@ export default function App() {
     <div className="min-h-screen overflow-x-hidden bg-[#f7faff] font-[Manrope] text-[#09142c]">
       <section id="inicio" className="relative isolate overflow-hidden bg-[#020617] text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_57%_61%,rgba(0,112,255,.66),transparent_25%),radial-gradient(circle_at_75%_84%,rgba(132,202,255,.7),transparent_24%),linear-gradient(180deg,#01040d_0%,#031637_58%,#dceeff_100%)]" />
-        <div className="absolute left-[44%] top-[78%] sm:top-[75%] lg:top-[38%] h-px w-[46%] rotate-[-30deg] bg-cyan-300 shadow-[0_0_20px_8px_rgba(65,170,255,.78)]" />
+        <div className="absolute -left-[10%] top-[70%] w-[120%] lg:left-[44%] lg:top-[38%] lg:w-[46%] h-px rotate-[-30deg] bg-cyan-300 shadow-[0_0_20px_8px_rgba(65,170,255,.78)]" />
         <div className="relative mx-auto max-w-[1600px] px-5 pb-10 pt-5 sm:px-8 lg:px-10 xl:px-8">
           <Navbar />
 
