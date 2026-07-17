@@ -108,7 +108,7 @@ export default function App() {
     <div className="min-h-screen overflow-x-hidden bg-[#f7faff] font-[Manrope] text-[#09142c]">
       <section id="inicio" className="relative isolate overflow-hidden bg-[#020617] text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_57%_61%,rgba(0,112,255,.66),transparent_25%),radial-gradient(circle_at_75%_84%,rgba(132,202,255,.7),transparent_24%),linear-gradient(180deg,#01040d_0%,#031637_58%,#dceeff_100%)]" />
-        <div className="absolute -left-[10%] top-[70%] w-[120%] lg:left-[44%] lg:top-[38%] lg:w-[46%] h-px rotate-[-30deg] bg-cyan-300 shadow-[0_0_20px_8px_rgba(65,170,255,.78)]" />
+        <div className="absolute -left-[10%] top-[55%] w-[120%] lg:left-[44%] lg:top-[38%] lg:w-[46%] h-px rotate-[-30deg] bg-cyan-300 shadow-[0_0_20px_8px_rgba(65,170,255,.78)]" />
         <div className="relative mx-auto max-w-[1600px] px-5 pb-10 pt-5 sm:px-8 lg:px-10 xl:px-8">
           <Navbar />
 
@@ -152,7 +152,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-16 flex flex-col lg:flex-row gap-10 lg:gap-0 relative">
+          <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 lg:flex lg:flex-row lg:gap-0 relative">
             {[
               { num: "01", icon: Search, title: "Diagnóstico", text: "Entendemos o seu negócio, objetivo e público." },
               { num: "02", icon: Target, title: "Estratégia", text: "Definimos estrutura, posicionamento e experiência ideal." },
@@ -166,15 +166,15 @@ export default function App() {
                     <ArrowRight size={18} strokeWidth={3} className="text-blue-400 shrink-0 -ml-1 drop-shadow-[0_0_10px_rgba(96,165,250,0.9)] animate-pulse" />
                   </div>
                 )}
-                <div className="flex items-center gap-4 relative z-10">
-                  <span className="text-[2.2rem] font-extrabold text-[#0874ff]">{step.num}</span>
-                  <div className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_30px_rgba(42,89,145,.12)]">
-                    <step.icon size={26} strokeWidth={2} className="text-[#0874ff]" />
+                <div className="flex items-center gap-2 sm:gap-4 relative z-10">
+                  <span className="text-[1.6rem] sm:text-[2.2rem] font-extrabold text-[#0874ff]">{step.num}</span>
+                  <div className="grid h-12 w-12 sm:h-16 sm:w-16 place-items-center rounded-full bg-white shadow-[0_10px_30px_rgba(42,89,145,.12)]">
+                    <step.icon size={22} strokeWidth={2} className="text-[#0874ff] sm:h-[26px] sm:w-[26px]" />
                   </div>
                 </div>
-                <div className="mt-6 lg:mt-8 lg:pr-8">
-                  <h3 className="text-[1.05rem] font-extrabold text-[#09142c]">{step.title}</h3>
-                  <p className="mt-2 text-[0.8rem] leading-[1.6] text-slate-500">{step.text}</p>
+                <div className="mt-4 sm:mt-6 lg:mt-8 lg:pr-8">
+                  <h3 className="text-[0.95rem] sm:text-[1.05rem] font-extrabold text-[#09142c] leading-tight">{step.title}</h3>
+                  <p className="mt-1 sm:mt-2 text-[0.75rem] sm:text-[0.8rem] leading-[1.4] sm:leading-[1.6] text-slate-500">{step.text}</p>
                 </div>
               </div>
             ))}
