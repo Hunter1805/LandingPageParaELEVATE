@@ -271,44 +271,44 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contato-rapido" className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8 lg:px-10 xl:px-8">
+        <section id="contato-rapido" className="mx-auto max-w-[1200px] px-5 py-12 sm:py-24 sm:px-8 lg:px-10 xl:px-8">
           <div className="grid grid-cols-1 overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:grid-cols-2">
             
             {/* Left Side - Info */}
-            <div className="relative bg-[#020816] p-10 sm:p-14 lg:p-16 text-white overflow-hidden flex flex-col justify-between">
+            <div className="relative bg-[#020816] p-8 sm:p-14 lg:p-16 text-white overflow-hidden flex flex-col justify-center">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,85,255,0.2),transparent_60%)]"></div>
               <div className="absolute bottom-0 left-0 right-0 h-[400px] bg-gradient-to-t from-[#0055ff]/10 to-transparent"></div>
               
               <div className="relative z-10">
-                <h2 className="text-[2.2rem] font-extrabold leading-[1.05] tracking-[-.03em] sm:text-[2.8rem]">
+                <h2 className="text-[1.8rem] font-extrabold leading-[1.05] tracking-[-.03em] sm:text-[2.8rem]">
                   Vamos acelerar <br />suas vendas?
                 </h2>
-                <p className="mt-6 text-[0.9rem] leading-relaxed text-blue-100/70 sm:text-[1rem] max-w-md">
+                <p className="mt-4 sm:mt-6 text-[0.85rem] leading-relaxed text-blue-100/70 sm:text-[1rem] max-w-md">
                   Preencha o formulário ao lado ou entre em contato direto pelo WhatsApp. Nossa equipe de especialistas retornará em até 24h úteis.
                 </p>
                 
-                <div className="mt-12 space-y-6">
+                <div className="mt-8 sm:mt-12 space-y-4 sm:space-y-6">
                   <a href="https://wa.me/5538999908770" target="_blank" rel="noreferrer" className="group flex items-center gap-4 transition-all hover:translate-x-2">
-                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                      <Phone size={20} />
+                    <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                      <Phone size={18} className="sm:w-5 sm:h-5" />
                     </div>
-                    <span className="text-[0.95rem] font-bold tracking-wide text-blue-50 group-hover:text-white transition-colors">(38) 9 9990-8770</span>
+                    <span className="text-[0.85rem] sm:text-[0.95rem] font-bold tracking-wide text-blue-50 group-hover:text-white transition-colors">(38) 9 9990-8770</span>
                   </a>
                   
                   <a href="mailto:elevategerenciamento@gmail.com" className="group flex items-center gap-4 transition-all hover:translate-x-2">
-                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                      <Mail size={20} />
+                    <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                      <Mail size={18} className="sm:w-5 sm:h-5" />
                     </div>
-                    <span className="text-[0.95rem] font-bold tracking-wide text-blue-50 group-hover:text-white transition-colors break-all">elevategerenciamento@gmail.com</span>
+                    <span className="text-[0.85rem] sm:text-[0.95rem] font-bold tracking-wide text-blue-50 group-hover:text-white transition-colors break-all">elevategerenciamento@gmail.com</span>
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Right Side - Form */}
-            <div className="p-10 sm:p-14 lg:p-16 bg-white">
+            <div className="p-8 sm:p-14 lg:p-16 bg-white">
               <form 
-                className="space-y-6" 
+                className="space-y-4 sm:space-y-6" 
                 onSubmit={(e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
@@ -317,7 +317,7 @@ export default function App() {
                   (e.target as HTMLFormElement).reset();
                 }}
               >
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label className="text-[0.65rem] font-extrabold uppercase tracking-widest text-slate-500">Nome</label>
                     <input 
