@@ -232,7 +232,7 @@ export default function App() {
               <p className="mt-3 text-[0.75rem] leading-relaxed text-blue-100/70 sm:text-[0.85rem]">Se você sente que sua empresa é melhor do que o seu site atual mostra, está na hora de elevar o nível.</p>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
-              <button className="group inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0055ff] to-[#0099ff] px-8 py-4 text-[0.8rem] font-extrabold text-white shadow-[0_8px_30px_rgba(0,136,255,.4)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,136,255,.6)] sm:w-auto sm:text-[0.85rem]"><MessageSquare size={19} className="transition-transform group-hover:scale-110" /> Falar pelo WhatsApp</button>
+              <button onClick={() => window.open('https://wa.me/5538999908770', '_blank')} className="group inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0055ff] to-[#0099ff] px-8 py-4 text-[0.8rem] font-extrabold text-white shadow-[0_8px_30px_rgba(0,136,255,.4)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,136,255,.6)] sm:w-auto sm:text-[0.85rem]"><MessageSquare size={19} className="transition-transform group-hover:scale-110" /> Falar pelo WhatsApp</button>
               <button onClick={() => scrollTo("#contato")} className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-8 py-4 text-[0.8rem] font-extrabold text-white backdrop-blur-sm transition-all hover:-translate-y-1 hover:bg-white/10 hover:border-white/30 sm:w-auto sm:text-[0.85rem]">Enviar mensagem</button>
             </div>
           </div>
