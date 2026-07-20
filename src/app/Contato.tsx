@@ -260,7 +260,7 @@ ${mensagem}`;
             </p>
             <a
               className="inline-flex items-center gap-4 bg-white/5 hover:bg-white/10 text-on-surface px-12 py-5 rounded-full border border-white/10 transition-all duration-300 font-headline-md text-headline-md"
-              href="#"
+              href="https://wa.me/5538999908770" target="_blank"
             >
               <span
                 className="material-symbols-outlined text-green-400"
@@ -372,19 +372,19 @@ ${mensagem}`;
             <div className="flex gap-4">
               <a
                 className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="#"
+                href="https://wa.me/5538999908770" target="_blank"
               >
                 <span className="material-symbols-outlined">language</span>
               </a>
               <a
                 className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="#"
+                href="https://wa.me/5538999908770" target="_blank"
               >
                 <span className="material-symbols-outlined">share</span>
               </a>
               <a
                 className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="#"
+                href="https://wa.me/5538999908770" target="_blank"
               >
                 <span className="material-symbols-outlined">link</span>
               </a>

@@ -414,7 +414,7 @@ export default function Servicos() {
               <li>
                 <a
                   className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="#"
+                  href="https://wa.me/5538999908770" target="_blank"
                 >
                   Sites Corporativos
                 </a>
@@ -422,7 +422,7 @@ export default function Servicos() {
               <li>
                 <a
                   className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="#"
+                  href="https://wa.me/5538999908770" target="_blank"
                 >
                   E-commerce Profissional
                 </a>
@@ -430,7 +430,7 @@ export default function Servicos() {
               <li>
                 <a
                   className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="#"
+                  href="https://wa.me/5538999908770" target="_blank"
                 >
                   Sistemas sob medida
                 </a>
@@ -438,7 +438,7 @@ export default function Servicos() {
               <li>
                 <a
                   className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="#"
+                  href="https://wa.me/5538999908770" target="_blank"
                 >
                   Landing Pages
                 </a>

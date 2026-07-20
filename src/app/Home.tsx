@@ -371,9 +371,9 @@ export default function App() {
               Transformando a presença digital de negócios locais através de funis de alta conversão e sites que realmente vendem.
             </p>
             <div className="mt-5 flex gap-2">
-              <a href="#" aria-label="Mensagem" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"><MessageSquare size={14} /></a>
+              <a href="https://wa.me/5538999908770" target="_blank" aria-label="Mensagem" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"><MessageSquare size={14} /></a>
               <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"><Instagram size={14} /></a>
-              <a href="#" aria-label="Site" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"><Globe size={14} /></a>
+              <a href="https://wa.me/5538999908770" target="_blank" aria-label="Site" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"><Globe size={14} /></a>
             </div>
           </div>
           <div className="w-1/2 sm:w-auto">
