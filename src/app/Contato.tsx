@@ -120,10 +120,11 @@ ${mensagem}`;
                     </label>
                     <select name="tipo" className="bg-surface-dark/50 border border-white/10 rounded-DEFAULT p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface-variant" required>
                       <option value="">Selecione uma opção</option>
-                      <option>Desenvolvimento Web</option>
-                      <option>App Mobile</option>
-                      <option>Transformação Digital</option>
-                      <option>Consultoria Estratégica</option>
+                      <option>Conteúdo para saúde</option>
+                      <option>Site</option>
+                      <option>Loja online</option>
+                      <option>Sistema</option>
+                      <option>Manutenção de site</option>
                     </select>
                   </div>
                 </div>

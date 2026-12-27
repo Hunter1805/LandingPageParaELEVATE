@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import Navbar from "./Navbar";
 import logoElevate from "../imports/logo-elevate.png";
-import sobreDashboard from "../imports/sobre-dashboard.webp";
-import sobreEquipe from "../imports/sobre-equipe.webp";
 import { Link } from "react-router";
 import { Instagram } from "lucide-react";
 import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL, openWhatsApp, whatsappLink } from "./contact";
@@ -93,7 +91,7 @@ export default function Sobre() {
         <div className="relative group">
         <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
         <div className="relative rounded-xl overflow-hidden shadow-2xl">
-        <img className="w-full h-auto object-cover" width={1280} height={960} loading="lazy" decoding="async" alt="Sleek high-end web development dashboard mockup" src={sobreDashboard} />
+        <img className="w-full h-auto object-cover" width={1000} height={1250} loading="lazy" decoding="async" alt="Sistema financeiro Vorix desenvolvido pela Elevate" src="/cases/vorix.webp" />
         </div>
         </div>
         </div>
@@ -131,7 +129,7 @@ export default function Sobre() {
         </ul>
         </div>
         <div className="mt-8 md:mt-12 relative z-10 hidden sm:block">
-        <img className="rounded-lg shadow-xl w-full h-64 object-cover" width={1280} height={256} loading="lazy" decoding="async" alt="Professional team of Brazilian digital strategists" src={sobreEquipe} />
+        <img className="rounded-lg shadow-xl w-full h-64 object-cover" width={1000} height={1250} loading="lazy" decoding="async" alt="Sistema industrial Carbonize desenvolvido pela Elevate" src="/cases/carbonize.webp" />
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -mr-32 -mt-32 rounded-full"></div>
         </div>

@@ -3,9 +3,6 @@ import { Link } from "react-router";
 import { Instagram } from "lucide-react";
 import Navbar from "./Navbar";
 import dashboardMockup from "../imports/vorix_dashboard.webp";
-import servicoSites from "../imports/servico-sites.webp";
-import servicoLanding from "../imports/servico-landing.webp";
-import servicoEcommerce from "../imports/servico-ecommerce.webp";
 import logoElevate from "../imports/logo-elevate.png";
 import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL, openWhatsApp, whatsappLink } from "./contact";
 
@@ -123,13 +120,13 @@ export default function Servicos() {
                     <span className="material-symbols-outlined text-primary text-xl">
                       check_circle
                     </span>
-                    <span>SEO técnico de alto nível</span>
+                    <span>Site pronto para o Google</span>
                   </li>
                   <li className="flex items-center gap-3 text-on-surface">
                     <span className="material-symbols-outlined text-primary text-xl">
                       check_circle
                     </span>
-                    <span>Performance excepcional (Core Web Vitals)</span>
+                    <span>Carregamento rápido</span>
                   </li>
                 </ul>
               </div>
@@ -137,12 +134,12 @@ export default function Servicos() {
                 <div className="aspect-video glass-panel rounded-lg overflow-hidden group">
                   <img
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    alt="Mockup corporate website"
-                    width={1280}
-                    height={720}
+                    alt="Portal institucional desenvolvido pela Elevate"
+                    width={1000}
+                    height={1250}
                     loading="lazy"
                     decoding="async"
-                    src={servicoSites}
+                    src="/cases/portal.webp"
                   />
                 </div>
                 <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-lg hidden md:block">
@@ -177,12 +174,12 @@ export default function Servicos() {
                 <div className="aspect-video rounded-lg overflow-hidden border border-white/5">
                   <img
                     className="w-full h-full object-cover"
-                    alt="Landing page design"
-                    width={1280}
-                    height={720}
+                    alt="Landing page Fisiovida desenvolvida pela Elevate"
+                    width={1000}
+                    height={1250}
                     loading="lazy"
                     decoding="async"
-                    src={servicoLanding}
+                    src="/cases/fisiovida.webp"
                   />
                 </div>
               </div>
@@ -205,12 +202,12 @@ export default function Servicos() {
                 <div className="aspect-video rounded-lg overflow-hidden border border-white/5">
                   <img
                     className="w-full h-full object-cover"
-                    alt="E-commerce platform interface"
-                    width={1280}
-                    height={720}
+                    alt="Loja online Femme desenvolvida pela Elevate"
+                    width={1000}
+                    height={1250}
                     loading="lazy"
                     decoding="async"
-                    src={servicoEcommerce}
+                    src="/cases/femme.webp"
                   />
                 </div>
               </div>

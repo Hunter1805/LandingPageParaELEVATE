@@ -389,7 +389,7 @@ export default function App() {
           <div className="w-1/2 sm:w-auto">
             <h3 className="text-[0.75rem] font-extrabold uppercase tracking-wide text-white">Navegação</h3>
             <ul className="mt-4 space-y-2.5 text-[0.875rem] text-blue-100/60">
-              <li><button onClick={() => scrollTo("#cases")} className="transition hover:text-white">Cases</button></li>
+              <li><button onClick={() => scrollTo("#cases")} className="transition hover:text-white">Projetos</button></li>
               <li><button onClick={() => scrollTo("/sobre")} className="transition hover:text-white">Sobre</button></li>
               <li><button onClick={() => scrollTo("/servicos")} className="transition hover:text-white">Serviços</button></li>
               <li><button onClick={() => scrollTo("#processo")} className="transition hover:text-white">Processo</button></li>
