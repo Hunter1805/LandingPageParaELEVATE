@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import Navbar from "./Navbar";
 import logoElevate from "../imports/logo-elevate.png";
+import sobreDashboard from "../imports/sobre-dashboard.webp";
+import sobreEquipe from "../imports/sobre-equipe.webp";
 import { Link } from "react-router";
 import { Instagram } from "lucide-react";
+import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL, openWhatsApp, whatsappLink } from "./contact";
 
 export default function Sobre() {
   useEffect(() => {
@@ -90,7 +93,7 @@ export default function Sobre() {
         <div className="relative group">
         <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
         <div className="relative rounded-xl overflow-hidden shadow-2xl">
-        <img className="w-full h-auto object-cover" alt="Sleek high-end web development dashboard mockup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4VeLdIBmCN4ZZSTZn6tu5ywZwAJ-7qwbRcaPgxCLuTCQ0l2xNqVzqLJo_UBwWHJqugTUMqZXHF8BV1GSDA55NDJRcsac2tgfFEpcva_S44G0nIX4NOIXfTA9kqlfIdmninyWSmpOa8LjqBraIhCODuLTGaCrGf9lMf8oHVV7SzelIjwTR063H95VyPr7UbGnNRrmrCTvWEco1RAkrIsJJrvVKLdZg-xGeVExxw3zVwtiQucCgUf5IUd-g5qMCKbJv1xJ5BiqSwRo" />
+        <img className="w-full h-auto object-cover" width={1280} height={960} loading="lazy" decoding="async" alt="Sleek high-end web development dashboard mockup" src={sobreDashboard} />
         </div>
         </div>
         </div>
@@ -128,7 +131,7 @@ export default function Sobre() {
         </ul>
         </div>
         <div className="mt-8 md:mt-12 relative z-10 hidden sm:block">
-        <img className="rounded-lg shadow-xl w-full h-64 object-cover" alt="Professional team of Brazilian digital strategists" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_le3P_7I5PhYrs9ZOxTSBAWQw8qTnOUfnwBWjzQ_K5yUSjhxsELjP8CLqCdYRjpy_IddZAjq1Qwyeu9XJJDr2We_tV-vAYeL2KhBQV6ePl7DMosf7YX5HbxNjXmNwFqPKVlORZGKmQFGJcnIDA7coN25jsihDtep2xe-06OcQNw3ok3jqI4WAi9QnL6AII82HefiB3cuMvIuYQEts0ieZkZZjeaqKClDbWXkFw8p59Xyly4Ipbhv44sYHv22BCfyInjbJhNU3Zec" />
+        <img className="rounded-lg shadow-xl w-full h-64 object-cover" width={1280} height={256} loading="lazy" decoding="async" alt="Professional team of Brazilian digital strategists" src={sobreEquipe} />
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -mr-32 -mt-32 rounded-full"></div>
         </div>
@@ -156,7 +159,7 @@ export default function Sobre() {
         <h2 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-6">Pronto para elevar o patamar da sua presença digital?</h2>
         <p className="font-body-lg text-body-lg text-on-primary-fixed-variant">Nossos estrategistas estão prontos para desenhar seu próximo grande salto tecnológico.</p>
         </div>
-        <button onClick={() => window.open('https://wa.me/5538999908770?text=Olá,%20gostaria%20de%20iniciar%20uma%20consultoria%20com%20a%20ELEVATE!', '_blank')} className="bg-on-primary-fixed text-primary-fixed-dim px-10 py-5 rounded-full font-headline-md text-headline-md hover:scale-105 transition-transform cursor-pointer">
+        <button onClick={() => { const url = whatsappLink('Olá, gostaria de iniciar uma consultoria com a ELEVATE!'); if (!openWhatsApp(url)) window.location.href = url; }} className="bg-on-primary-fixed text-primary-fixed-dim px-10 py-5 rounded-full font-headline-md text-headline-md hover:scale-105 transition-transform cursor-pointer">
                                 Iniciar Consultoria
                             </button>
         </div>
@@ -167,18 +170,21 @@ export default function Sobre() {
 
       {/* Footer */}
       <footer className="bg-deep-background border-t border-white/5 py-16">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter-desktop">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop">
           <div className="col-span-1 md:col-span-1">
             <Link to="/" className="group inline-flex flex-col leading-none mb-6">
               <img
                 src={logoElevate}
                 alt="ELEVATE"
+                width={708}
+                height={158}
+                loading="lazy"
                 className="h-8 w-auto object-contain transition group-hover:opacity-90 sm:h-10"
               />
             </Link>
             <p className="text-on-surface-variant text-body-md mb-8">Transformando o cenário digital brasileiro com estratégia e tecnologia de ponta.</p>
             <div className="flex gap-4">
-              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram size={18} />
               </a>
             </div>
@@ -189,26 +195,19 @@ export default function Sobre() {
               <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/">Início</Link></li>
               <li><Link className="text-primary text-body-md" to="/sobre">Sobre Nós</Link></li>
               <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/servicos">Serviços</Link></li>
+              <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/#cases">Cases</Link></li>
               <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/contato">Contato</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="text-primary font-label-md text-label-md mb-6 uppercase tracking-widest">Legal</h4>
-            <ul className="space-y-4">
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/">Termos de Uso</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/">Privacidade</Link></li>
-              <li><Link className="text-on-surface-variant hover:text-primary transition-colors text-body-md" to="/">Compliance</Link></li>
-            </ul>
-          </div>
-          <div>
             <h4 className="text-primary font-label-md text-label-md mb-6 uppercase tracking-widest">Contato</h4>
-            <p className="text-on-surface-variant text-body-md mb-4">elevategerenciamento@gmail.com</p>
-            <p className="text-on-surface-variant text-body-md">+55 38 9 9990-8770</p>
+            <p className="mb-4"><a className="text-on-surface-variant hover:text-primary transition-colors text-body-md break-all" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            <p><a className="text-on-surface-variant hover:text-primary transition-colors text-body-md" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">+55 38 9 9990-8770</a></p>
             <p className="text-on-surface-variant text-body-md">Minas Gerais - Brasil</p>
           </div>
         </div>
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-16 pt-8 border-t border-white/5 text-center">
-          <p className="text-on-surface-variant text-caption">© 2024 ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos reservados.</p>
+          <p className="text-on-surface-variant text-caption">© {new Date().getFullYear()} ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>

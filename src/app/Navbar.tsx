@@ -44,7 +44,7 @@ export default function Navbar() {
     <div className="relative mx-auto max-w-[1600px] px-5 pb-4 pt-5 sm:px-8 lg:px-10 xl:px-8">
       <header className="relative z-50 flex items-center justify-between gap-6">
         <Brand />
-        <nav className="hidden items-center gap-8 text-[0.73rem] font-bold text-white/90 lg:flex">
+        <nav className="hidden items-center gap-8 text-[0.75rem] font-bold text-white/90 lg:flex">
           {navLinks.map(([label, href]) => {
             let isMatch = false;
             if (href === '/') isMatch = location.pathname === '/';
@@ -63,7 +63,7 @@ export default function Navbar() {
             );
           })}
         </nav>
-        <button onClick={() => scrollTo("/contato")} className="hidden items-center gap-2 rounded-full bg-white px-5 py-3 text-[0.66rem] font-extrabold text-blue-600 shadow-lg transition hover:bg-blue-50 sm:inline-flex">
+        <button onClick={() => scrollTo("/contato")} className="hidden items-center gap-2 rounded-full bg-white px-5 py-3 text-[0.75rem] font-extrabold text-blue-600 shadow-lg transition hover:bg-blue-50 sm:inline-flex">
           Fale com um especialista <ArrowRight size={14} className="rounded-full bg-blue-600 p-[2px] text-white" />
         </button>
         <button onClick={() => setMenuOpen(!menuOpen)} className="text-white lg:hidden" aria-label="Abrir menu">
