@@ -1,26 +1,20 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Loader2, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router";
 import Navbar from "./Navbar";
 import logoElevate from "../imports/logo-elevate.png";
+import contatoMapa from "../imports/contato-mapa.webp";
+import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL, openWhatsApp, whatsappLink } from "./contact";
+import WhatsAppNotice from "./WhatsAppNotice";
 
 export default function Contato() {
-  const [buttonText, setButtonText] = useState<React.ReactNode>(
-    <>
-      Enviar Proposta
-      <span className="material-symbols-outlined">send</span>
-    </>
-  );
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [waUrl, setWaUrl] = useState<string | null>(null);
+  const [waBlocked, setWaBlocked] = useState(false);
 
+  // O formulário apenas monta a mensagem e abre o WhatsApp.
+  // Os dados digitados NÃO são apagados, e nunca mostramos "Enviado!".
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setButtonText(
-      <>
-        <span className="material-symbols-outlined animate-spin">sync</span> Redirecionando...
-      </>
-    );
-    setIsDisabled(true);
 
     const formData = new FormData(e.currentTarget);
     const nome = formData.get("nome");
@@ -38,29 +32,9 @@ export default function Contato() {
 *Mensagem:*
 ${mensagem}`;
 
-    const encodedText = encodeURIComponent(text);
-    // Replace with your actual WhatsApp number, including country code (e.g., 55 for Brazil)
-    const whatsappUrl = `https://wa.me/5538999908770?text=${encodedText}`;
-    
-    window.open(whatsappUrl, '_blank');
-
-    setTimeout(() => {
-      setButtonText(
-        <>
-          <span className="material-symbols-outlined text-green-400">check_circle</span> Enviado!
-        </>
-      );
-      setTimeout(() => {
-        setButtonText(
-          <>
-            Enviar Proposta
-            <span className="material-symbols-outlined">send</span>
-          </>
-        );
-        setIsDisabled(false);
-        (e.target as HTMLFormElement).reset();
-      }, 2000);
-    }, 1000);
+    const url = whatsappLink(text);
+    setWaUrl(url);
+    setWaBlocked(!openWhatsApp(url));
   };
 
   return (
@@ -168,10 +142,11 @@ ${mensagem}`;
                 <button
                   className="w-full md:w-auto bg-primary text-on-primary px-10 py-4 rounded-full font-headline-md text-headline-md font-bold glow-hover transition-all duration-300 active:scale-95 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
                   type="submit"
-                  disabled={isDisabled}
                 >
-                  {buttonText}
+                  Continuar no WhatsApp
+                  <span className="material-symbols-outlined" aria-hidden="true">send</span>
                 </button>
+                {waUrl && <WhatsAppNotice url={waUrl} blocked={waBlocked} tone="dark" />}
               </form>
             </div>
             {/* Info Column */}
@@ -191,8 +166,8 @@ ${mensagem}`;
                         E-mail
                       </p>
                       <a
-                        className="font-body-lg text-body-lg text-on-surface hover:text-primary transition-colors"
-                        href="mailto:elevategerenciamento@gmail.com"
+                        className="font-body-lg text-body-lg text-on-surface hover:text-primary transition-colors break-all"
+                        href={`mailto:${EMAIL}`}
                       >
                         elevategerenciamento@gmail.com
                       </a>
@@ -236,7 +211,11 @@ ${mensagem}`;
                   className="w-full h-full object-cover"
                   alt="A clean, minimalist high-tech 3D map representation of a modern city at night. The map features glowing blue pathways and neon outlines of skyscrapers in a dark navy and deep blue color palette. The aesthetic is futuristic and professional, mirroring a sophisticated corporate digital landscape."
                   data-location="Minas Gerais"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90zPm1FSyCqpIKI3HNSUnJmq44FCdm2KHFFNRamE8E2IdgEERh9GBjqluwQF8JoMyB-N9Plug90ecrX4AcPIweh-A707qyeeM7JebJ5lrGsDrnQXC8FCJm9zKLKkIQmo41Kv32fnjKaHVBsyhAG8Z8x_v1GGv-8Yo_Ru6KMfZbtMI5dnBkLXaDB8txy4v8cafYj9QkJbgp2ZSvdzFf24Ais2oHqwM3JifN9IipEtGRSNkAvAT0VgJvL7B_CONCJ06vCliRgIIh4A"
+                  width={1280}
+                  height={512}
+                  loading="lazy"
+                  decoding="async"
+                  src={contatoMapa}
                 />
                 <div className="absolute bottom-4 left-4 z-20 glass-panel px-4 py-2 rounded-full flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
@@ -260,7 +239,7 @@ ${mensagem}`;
             </p>
             <a
               className="inline-flex items-center gap-4 bg-white/5 hover:bg-white/10 text-on-surface px-12 py-5 rounded-full border border-white/10 transition-all duration-300 font-headline-md text-headline-md"
-              href="https://wa.me/5538999908770" target="_blank"
+              href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
             >
               <span
                 className="material-symbols-outlined text-green-400"
@@ -282,6 +261,9 @@ ${mensagem}`;
               <img
                 src={logoElevate}
                 alt="ELEVATE"
+                width={708}
+                height={158}
+                loading="lazy"
                 className="h-8 w-auto object-contain transition group-hover:opacity-90 sm:h-10"
               />
             </Link>
@@ -290,7 +272,7 @@ ${mensagem}`;
               seu negócio.
             </p>
             <div className="flex gap-4">
-              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram size={18} />
               </a>
             </div>
@@ -301,34 +283,22 @@ ${mensagem}`;
             </h4>
             <ul className="space-y-4">
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/"
-                >
+                <Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" to="/">
                   Início
                 </Link>
               </li>
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/"
-                >
+                <Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" to="/sobre">
                   Sobre Nós
                 </Link>
               </li>
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/servicos"
-                >
+                <Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" to="/servicos">
                   Serviços
                 </Link>
               </li>
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/contato"
-                >
+                <Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" to="/contato">
                   Contato
                 </Link>
               </li>
@@ -340,28 +310,14 @@ ${mensagem}`;
             </h4>
             <ul className="space-y-4">
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/"
-                >
+                <Link className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" to="/#cases">
                   Cases
                 </Link>
               </li>
               <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/"
-                >
-                  Newsletter
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md"
-                  to="/"
-                >
-                  Trabalhe Conosco
-                </Link>
+                <a className="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href={`mailto:${EMAIL}`}>
+                  E-mail
+                </a>
               </li>
             </ul>
           </div>
@@ -372,28 +328,22 @@ ${mensagem}`;
             <div className="flex gap-4">
               <a
                 className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="https://wa.me/5538999908770" target="_blank"
+                href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
               >
-                <span className="material-symbols-outlined">language</span>
+                <span className="material-symbols-outlined" aria-hidden="true">chat</span>
               </a>
               <a
                 className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="https://wa.me/5538999908770" target="_blank"
+                href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
               >
-                <span className="material-symbols-outlined">share</span>
-              </a>
-              <a
-                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary transition-all"
-                href="https://wa.me/5538999908770" target="_blank"
-              >
-                <span className="material-symbols-outlined">link</span>
+                <Instagram size={18} />
               </a>
             </div>
           </div>
         </div>
         <div className="px-margin-mobile md:px-margin-desktop py-8 border-t border-white/5 max-w-container-max mx-auto text-center">
           <p className="font-caption text-caption text-on-surface-variant">
-            © 2024 ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos
+            © {new Date().getFullYear()} ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos
             reservados.
           </p>
         </div>

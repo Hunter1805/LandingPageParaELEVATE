@@ -2,8 +2,17 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import { Instagram } from "lucide-react";
 import Navbar from "./Navbar";
-import dashboardMockup from "../imports/vorix_dashboard.png";
+import dashboardMockup from "../imports/vorix_dashboard.webp";
+import servicoSites from "../imports/servico-sites.webp";
+import servicoLanding from "../imports/servico-landing.webp";
+import servicoEcommerce from "../imports/servico-ecommerce.webp";
 import logoElevate from "../imports/logo-elevate.png";
+import { EMAIL, INSTAGRAM_URL, WHATSAPP_URL, openWhatsApp, whatsappLink } from "./contact";
+
+function openWa(text: string) {
+  const url = whatsappLink(text);
+  if (!openWhatsApp(url)) window.location.href = url;
+}
 
 export default function Servicos() {
   useEffect(() => {
@@ -48,7 +57,7 @@ export default function Servicos() {
   }, []);
 
   return (
-    <div className="font-body-md selection:bg-primary selection:text-on-primary bg-[#061426] text-[#e0e3e7] min-h-screen">
+    <div className="font-body-md selection:bg-primary selection:text-on-primary bg-[#061426] text-[#e0e3e7] min-h-screen overflow-x-hidden">
       <div className="mesh-bg"></div>
       
       {/* TopNavBar */}
@@ -85,7 +94,7 @@ export default function Servicos() {
         <section className="py-24 md:py-32">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
             {/* Sites Institucionais */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16 md:mb-32">
+            <div id="sites-institucionais" className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16 md:mb-32">
               <div className="order-2 lg:order-1">
                 <div className="flex items-center gap-3 mb-6">
                   <span
@@ -129,7 +138,11 @@ export default function Servicos() {
                   <img
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     alt="Mockup corporate website"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2bhLcmsxrdL2ypDN9TsLd4p1dV3AZmdisz7JT-OVs31dITwb8GYS04uqc65Jbyno7ee2EjRRd72bH9iy2b8fbcib_SXheTDq8esRQYBwbtuGXAv9s_sUOMxvHXfbA8N7NeMmQZjdNqAXMxbxpKMsevqdN8ilhqMUXmj0Pv3L19THLHOSDUPEAgTihtQWzqFvcVO9PANrqnRnT8M3O5g9tNQ3HnIHzGch9koVeCAo1mu8r9Pg9TVP3C2R9LY_N6zW3h4g5Ea1Rm9g"
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    src={servicoSites}
                   />
                 </div>
                 <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-lg hidden md:block">
@@ -145,7 +158,7 @@ export default function Servicos() {
 
             {/* Landing Pages & E-commerce */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-gutter-desktop mb-16 md:mb-32">
-              <div className="glass-panel glass-panel-hover p-8 md:p-12 rounded-lg flex flex-col justify-between h-full">
+              <div id="landing-pages" className="scroll-mt-28 glass-panel glass-panel-hover p-8 md:p-12 rounded-lg flex flex-col justify-between h-full">
                 <div>
                   <span
                     className="material-symbols-outlined text-primary text-5xl mb-6"
@@ -165,11 +178,15 @@ export default function Servicos() {
                   <img
                     className="w-full h-full object-cover"
                     alt="Landing page design"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjEE94pJDT9dP1bvOD0v1jyTtQeqQ-pOGiA3Bi31iu59d5t72HNEJZgCaCqu4DoKz0rSoYL3MwPhvlbtQzwoMnLV-kZKTe_wNd9EQFFlTom0LcanwHihUf6GrrQY_E4PJ5Wq4adLJ1B0e9JqH9v3aERM-cw7n97i5ZN3j8YMyMyUs5c-EzlY-8qOMrlxpXU6RKjYL5FXwf1G_SloVyBUjX-3mwS8Iov3fb0FLnGVyVYHCyqLokWTv7macSccIkhTvwaXaISkPownM"
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    src={servicoLanding}
                   />
                 </div>
               </div>
-              <div className="glass-panel glass-panel-hover p-8 md:p-12 rounded-lg flex flex-col justify-between h-full">
+              <div id="e-commerce" className="scroll-mt-28 glass-panel glass-panel-hover p-8 md:p-12 rounded-lg flex flex-col justify-between h-full">
                 <div>
                   <span
                     className="material-symbols-outlined text-primary text-5xl mb-6"
@@ -189,14 +206,18 @@ export default function Servicos() {
                   <img
                     className="w-full h-full object-cover"
                     alt="E-commerce platform interface"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAujzaK49CsK95iMpAZkHI8toRFlA9XnfW1Yn6qaZEAhQwCY3VMdmWACdViBvgAp4hYzjaoUzENuUW_6Bgqam_28gnjoaZLQrylMBpcvQA_lONhVS9zBlhzDrzXOXyALs7DhtL7m8MyT_THBfYaeqXRG0vs12X5wDzjP57kO2BgZ4d71q2LB6IXuJ_LwReLumuaJF44q9zGhRN-8ANVQvciF0BpkY_Gf0WFrM9kbBdKvvb9WshpOgw1bG6fdUs84XS_ixlhV2PmkX8"
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    src={servicoEcommerce}
                   />
                 </div>
               </div>
             </div>
 
             {/* Sistemas Personalizados */}
-            <div className="glass-panel p-8 md:p-16 rounded-lg relative overflow-hidden">
+            <div id="sistemas-personalizados" className="scroll-mt-28 glass-panel p-8 md:p-16 rounded-lg relative overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
                 <div>
                   <span
@@ -237,6 +258,10 @@ export default function Servicos() {
                     <img
                       className="w-full h-full object-cover"
                       alt="Dashboard Mockup"
+                      width={1200}
+                      height={686}
+                      loading="lazy"
+                      decoding="async"
                       src={dashboardMockup}
                     />
                   </div>
@@ -333,10 +358,10 @@ export default function Servicos() {
                   hoje mesmo.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                  <button onClick={() => window.open('https://wa.me/5538999908770?text=Olá,%20gostaria%20de%20falar%20no%20WhatsApp%20sobre%20a%20ELEVATE!', '_blank')} className="bg-white text-on-primary-container px-10 py-5 rounded-full font-headline-md text-headline-md hover:bg-opacity-90 transition-all cursor-pointer">
+                  <button onClick={() => openWa('Olá, gostaria de falar no WhatsApp sobre a ELEVATE!')} className="bg-white text-on-primary-container px-10 py-5 rounded-full font-headline-md text-headline-md hover:bg-opacity-90 transition-all cursor-pointer">
                     Fale no WhatsApp
                   </button>
-                  <button onClick={() => window.open('https://wa.me/5538999908770?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20com%20a%20ELEVATE!', '_blank')} className="border-2 border-white/30 text-white px-10 py-5 rounded-full font-headline-md text-headline-md hover:bg-white/10 transition-all cursor-pointer">
+                  <button onClick={() => openWa('Olá, gostaria de solicitar um orçamento com a ELEVATE!')} className="border-2 border-white/30 text-white px-10 py-5 rounded-full font-headline-md text-headline-md hover:bg-white/10 transition-all cursor-pointer">
                     Solicitar Orçamento
                   </button>
                 </div>
@@ -354,6 +379,9 @@ export default function Servicos() {
               <img
                 src={logoElevate}
                 alt="ELEVATE"
+                width={708}
+                height={158}
+                loading="lazy"
                 className="h-8 w-auto object-contain transition group-hover:opacity-90 sm:h-10"
               />
             </Link>
@@ -362,7 +390,7 @@ export default function Servicos() {
               estratégico e tecnologia avançada.
             </p>
             <div className="flex gap-4">
-              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a className="w-10 h-10 rounded-full flex items-center justify-center hover:text-primary transition-colors text-white" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram size={18} />
               </a>
             </div>
@@ -373,34 +401,22 @@ export default function Servicos() {
             </h4>
             <ul className="space-y-4">
               <li>
-                <Link
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  to="/"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/">
                   Início
                 </Link>
               </li>
               <li>
-                <Link
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  to="/"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/sobre">
                   Sobre Nós
                 </Link>
               </li>
               <li>
-                <Link
-                  className="font-body-md text-body-md text-primary transition-colors duration-200"
-                  to="/servicos"
-                >
+                <Link className="font-body-md text-body-md text-primary transition-colors duration-200" to="/servicos">
                   Serviços
                 </Link>
               </li>
               <li>
-                <Link
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  to="/"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/#cases">
                   Cases
                 </Link>
               </li>
@@ -412,61 +428,53 @@ export default function Servicos() {
             </h4>
             <ul className="space-y-4">
               <li>
-                <a
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="https://wa.me/5538999908770" target="_blank"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/servicos#sites-institucionais">
                   Sites Corporativos
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="https://wa.me/5538999908770" target="_blank"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/servicos#e-commerce">
                   E-commerce Profissional
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="https://wa.me/5538999908770" target="_blank"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/servicos#sistemas-personalizados">
                   Sistemas sob medida
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
-                  href="https://wa.me/5538999908770" target="_blank"
-                >
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/servicos#landing-pages">
                   Landing Pages
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
           <div>
             <h4 className="font-label-md text-label-md text-primary mb-6 uppercase tracking-wider">
-              Newsletter
+              Contato
             </h4>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-4">
-              Receba insights sobre o mercado digital.
-            </p>
-            <form className="flex flex-col gap-3">
-              <input
-                className="bg-[#0B1B33] border border-white/10 rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-all"
-                placeholder="Seu melhor e-mail"
-                type="email"
-              />
-              <button className="primary-gradient text-white py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">
-                Inscrever
-              </button>
-            </form>
+            <ul className="space-y-4">
+              <li>
+                <a className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href={`mailto:${EMAIL}`}>
+                  E-mail
+                </a>
+              </li>
+              <li>
+                <Link className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" to="/contato">
+                  Fale conosco
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
         <div className="px-margin-mobile md:px-margin-desktop py-8 border-t border-white/5 text-center">
           <p className="font-caption text-caption text-on-surface-variant">
-            © 2024 ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos
+            © {new Date().getFullYear()} ELEVATE - Desenvolvimento Web Estratégico. Todos os direitos
             reservados.
           </p>
         </div>
