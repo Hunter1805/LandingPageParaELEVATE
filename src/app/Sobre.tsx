@@ -79,7 +79,7 @@ export default function Sobre() {
         <div className="p-6 bg-secondary-fixed/10 rounded-lg border border-secondary-fixed/20">
         <span className="material-symbols-outlined text-secondary-container mb-4 text-4xl">target</span>
         <h3 className="font-headline-md text-headline-md mb-2 text-surface-dark">Missão</h3>
-        <p className="text-on-tertiary-fixed-variant text-body-md">Potencializar o crescimento de grandes empresas através de soluções web sob medida e estratégicas.</p>
+        <p className="text-on-tertiary-fixed-variant text-body-md">Potencializar o crescimento de profissionais de saúde, igrejas e empresas através de soluções web sob medida e estratégicas.</p>
         </div>
         <div className="p-6 bg-primary-fixed/10 rounded-lg border border-primary-fixed/20">
         <span className="material-symbols-outlined text-primary-container mb-4 text-4xl">visibility</span>
@@ -109,7 +109,7 @@ export default function Sobre() {
         {/* Large Card: Professional Approach */}
         <div className="md:col-span-2 md:row-span-2 rounded-lg p-10 flex flex-col justify-between overflow-hidden relative group" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }}>
         <div className="relative z-10">
-        <h3 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-6">Abordagem de Elite</h3>
+        <h3 className="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-6">Nossa Abordagem</h3>
         <p className="text-on-surface-variant text-body-lg mb-8 max-w-md leading-relaxed">
                                         Nossos processos são pautados pela transparência total e metodologias ágeis de nível internacional. Cada linha de código é escrita pensando em escalabilidade e segurança.
                                     </p>
@@ -143,7 +143,7 @@ export default function Sobre() {
         <div className="rounded-lg p-8 flex flex-col justify-center text-center border-t-2 border-primary" style={{ background: "rgba(255, 255, 255, 0.05)", backdropFilter: "blur(20px)", border: "1px solid rgba(255, 255, 255, 0.1)" }}>
         <span className="material-symbols-outlined text-primary text-5xl mb-6">military_tech</span>
         <h4 className="font-headline-md text-headline-md mb-3 text-on-surface">Selo de Qualidade</h4>
-        <p className="text-on-surface-variant text-body-md">ELEVATE é sinônimo de excelência técnica e design de classe mundial.</p>
+        <p className="text-on-surface-variant text-body-md">ELEVATE é sinônimo de excelência técnica e design estratégico.</p>
         </div>
         </div>
         </div>

@@ -201,8 +201,7 @@ ${mensagem}`;
                   Autoridade Digital
                 </h3>
                 <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-                  Fale com quem entende de resultados. Já impactamos mais de 50
-                  empresas com tecnologias de ponta e design focado em conversão.
+                  Fale com quem entende de resultados e tecnologia focada em conversão.
                 </p>
               </div>
               {/* Small Map Placeholder */}

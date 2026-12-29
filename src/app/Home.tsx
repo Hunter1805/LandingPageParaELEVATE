@@ -32,7 +32,6 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import mockupCelulares from "../imports/mockup-celulares.webp";
 import logoElevate from "../imports/logo-elevate.png";
 import tableEscritorio from "../imports/table-escritorio.webp";
 import imagemSobreNos from "../imports/banner-maior.webp";
@@ -121,25 +120,39 @@ export default function App() {
               <p className="mt-5 mx-auto max-w-[500px] text-[0.9rem] leading-relaxed text-slate-200 sm:text-[1.05rem] lg:mx-0">Desenvolvemos sites, sistemas e soluções inteligentes que geram resultado, automatizam processos e profissionalizam sua presença digital.</p>
               <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"><button onClick={() => scrollTo("/contato")} className="inline-flex w-full justify-center sm:w-auto items-center gap-4 rounded-full bg-[#0874ff] px-7 py-4 text-[0.85rem] sm:text-[0.95rem] font-extrabold shadow-[0_12px_35px_rgba(0,105,255,.45)] transition-all hover:bg-blue-500 hover:scale-105">Quero transformar meu negócio <ArrowRight size={18} /></button><button onClick={() => scrollTo("#cases")} className="inline-flex w-full justify-center sm:w-auto items-center gap-4 rounded-full border border-white/50 px-7 py-4 text-[0.85rem] sm:text-[0.95rem] font-extrabold transition-all hover:bg-white/10 hover:border-white/80">Ver nossos cases <ArrowUpRight size={18} /></button></div>
             </div>
-            <div className="relative mt-8 flex h-[320px] justify-center sm:h-[400px] lg:mt-0 lg:block lg:h-[420px]">
-              <img
-                src={mockupCelulares}
-                alt="Mockup Celulares ELEVATE"
-                width={640}
-                height={800}
-                {...{ fetchpriority: "high" }}
-                className="relative h-full w-auto object-contain drop-shadow-2xl lg:absolute lg:-top-36 lg:right-[12%] lg:h-[580px] xl:right-[16%] xl:h-[640px]"
-              />
-              <div className="absolute -bottom-4 right-2 sm:right-10 lg:bottom-8 lg:right-[18%] xl:right-[22%] rounded-2xl bg-[#126eed] px-5 py-3 sm:px-7 sm:py-4 shadow-xl z-10 scale-90 sm:scale-100">
-                <strong className="block text-base sm:text-lg leading-tight">Foco em<br/>resultados reais</strong>
-                <span className="mt-1 block text-[0.75rem] font-semibold">design, estratégia e performance</span>
+            <div className="relative mt-8 flex h-[320px] items-center justify-center sm:h-[400px] lg:mt-0 lg:h-[420px]">
+              <div className="grid grid-cols-3 items-end gap-3 sm:gap-4 w-full max-w-[640px]">
+                <img
+                  src="/cases/fisiovida.webp"
+                  alt="Case Fisiovida"
+                  width={1000}
+                  height={1250}
+                  {...{ fetchpriority: "high" }}
+                  className="w-full rounded-2xl object-cover shadow-2xl border border-white/10 -translate-y-2"
+                />
+                <img
+                  src="/cases/vorix.webp"
+                  alt="Case Vorix"
+                  width={1000}
+                  height={1250}
+                  {...{ fetchpriority: "high" }}
+                  className="w-full rounded-2xl object-cover shadow-2xl border border-white/15 -translate-y-6 scale-105 z-10"
+                />
+                <img
+                  src="/cases/femme.webp"
+                  alt="Case Femme"
+                  width={1000}
+                  height={1250}
+                  {...{ fetchpriority: "high" }}
+                  className="w-full rounded-2xl object-cover shadow-2xl border border-white/10 -translate-y-2"
+                />
               </div>
             </div>
           </div>
 
           <div className="grid gap-3 lg:grid-cols-[1fr_1.08fr]">
             <div className="rounded-2xl border border-white/10 bg-[#071b3a]/90 p-3 shadow-2xl sm:flex sm:items-center sm:gap-5"><div className="relative h-28 overflow-hidden rounded-xl sm:h-36 sm:w-[42%]"><img src={tableEscritorio} alt="Equipe em reunião" width={800} height={450} className="h-full w-full object-cover" /><span aria-hidden="true" className="absolute inset-0 m-auto grid h-10 w-10 place-items-center rounded-full bg-[#0874ff] text-white shadow-lg"><CirclePlay size={20} fill="currentColor" /></span></div><div className="pt-3 sm:pt-0"><span className="text-[0.75rem] font-bold tracking-wide text-blue-300">QUEM SOMOS</span><h2 className="mt-1.5 text-lg font-extrabold leading-[1.15] sm:text-xl lg:text-[1.35rem]">Transformamos ideias<br />em soluções digitais<br />que geram resultados.</h2><button onClick={() => scrollTo("/sobre")} className="mt-4 inline-flex items-center gap-2 text-[0.75rem] font-bold text-blue-100 transition hover:text-white">Conheça a ELEVATE <ArrowRight size={13} /></button></div></div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 rounded-2xl border border-white/10 bg-[#071b3a]/90 p-4 shadow-2xl sm:p-5">{[[BadgeCheck,"Estratégia","Digital","Planejamento sob medida para transformar presença digital em resultado."],[Monitor,"Desenvolvimento","Web","Sites, sistemas e plataformas modernas para empresas que querem crescer."],[Headphones,"Suporte","24h","Acompanhamento próximo para evoluir sua solução após o lançamento."]].map(([Icon, first, second, text]) => { const I = Icon as typeof BadgeCheck; return <div key={String(first)} className="flex items-center gap-4 sm:block sm:px-4"><span className="grid shrink-0 h-12 w-12 place-items-center rounded-full bg-[#0c4d9f] text-sky-300 sm:h-11 sm:w-11"><I size={20} className="sm:h-5 sm:w-5" /></span><div><h3 className="text-sm font-extrabold leading-tight sm:mt-3 sm:text-base">{String(first)}<span className="sm:hidden"> </span><br className="hidden sm:block" />{String(second)}</h3><p className="mt-1 text-[0.875rem] leading-relaxed text-slate-300 sm:mt-2 sm:block">{String(text)}</p></div></div>; })}</div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 rounded-2xl border border-white/10 bg-[#071b3a]/90 p-4 shadow-2xl sm:p-5">{[[BadgeCheck,"Estratégia","Digital","Planejamento sob medida para transformar presença digital em resultado."],[Monitor,"Desenvolvimento","Web","Sites, sistemas e plataformas modernas para empresas que querem crescer."],[Headphones,"Suporte","próximo","Acompanhamento próximo para evoluir sua solução após o lançamento."]].map(([Icon, first, second, text]) => { const I = Icon as typeof BadgeCheck; return <div key={String(first)} className="flex items-center gap-4 sm:block sm:px-4"><span className="grid shrink-0 h-12 w-12 place-items-center rounded-full bg-[#0c4d9f] text-sky-300 sm:h-11 sm:w-11"><I size={20} className="sm:h-5 sm:w-5" /></span><div><h3 className="text-sm font-extrabold leading-tight sm:mt-3 sm:text-base">{String(first)}<span className="sm:hidden"> </span><br className="hidden sm:block" />{String(second)}</h3><p className="mt-1 text-[0.875rem] leading-relaxed text-slate-300 sm:mt-2 sm:block">{String(text)}</p></div></div>; })}</div>
           </div>
         </div>
       </section>
@@ -204,7 +217,7 @@ export default function App() {
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
               <Pill>CASES DE SUCESSO</Pill>
-              <h2 className="mt-3 text-2xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-3xl">Projetos que geram<br />resultados reais.</h2>
+              <h2 className="mt-3 text-2xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-3xl">Projetos desenvolvidos<br />pela Elevate.</h2>
             </div>
           </div>
           <div className="mt-8 flex items-center relative group">
